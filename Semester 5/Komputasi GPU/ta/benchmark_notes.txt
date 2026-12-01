@@ -1,0 +1,42 @@
+# YOLOv5n Benchmark Notes
+
+## 1. Environment
+- Model: YOLOv5n
+- Device: CPU
+- Input image size: 640 × 640
+- Dataset: 64 images (`data/benchmark/images`)
+- Execution mode: Baseline (belum dioptimasi)
+- Save detection images: Disabled (`--nosave`)
+
+## 2. Baseline Benchmark Results
+
+| Run | Pre-process (ms) | Inference (ms) | NMS (ms) | Total stages (ms) |
+|---|---:|---:|---:|---:|
+| 1 | 0.8 | 77.6 | 2.8 | 81.2 |
+| 2 | 1.2 | 83.7 | 2.4 | 87.3 |
+| 3 | 0.7 | 81.8 | 2.0 | 84.5 |
+| 4 | 0.6 | 81.6 | 2.3 | 84.5 |
+| **Average** | **0.825** | **81.175** | **2.375** | **84.375** |
+
+## 3. Calculation
+
+Total stages = Pre-process + Inference + NMS
+
+Example Run 1:
+0.8 + 77.6 + 2.8 = 81.2 ms
+
+Average Total stages:
+(81.2 + 87.3 + 84.5 + 84.5) / 4 = 84.375 ms
+
+## 4. Initial Observation
+
+- Inference is the stage with the largest execution time.
+- Pre-processing and NMS contribute much less to the total execution time.
+- The total stage time varies between runs.
+- Average baseline total stages: 84.375 ms per image.
+
+## 5. Notes
+
+The values reported by YOLOv5 in the `Speed:` output are average processing times per image, not the total wall-clock time for processing all 64 images.
+
+`Total stages` is calculated manually by adding the three reported stages. It is not a separate value printed by the default YOLOv5 `detect.py`.
